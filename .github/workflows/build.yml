@@ -170,7 +170,7 @@ jobs:
       - name: Xalo-Icon erzeugen
         run: |
           set -euo pipefail
-          python3 -m pip install --quiet pillow
+                    python3 -m pip install --quiet --break-system-packages pillow
           python3 scripts/make-xalo-icon.py
 
       - name: Build iLoaderX.ipa
