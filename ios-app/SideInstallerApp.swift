@@ -4,17 +4,10 @@ import SwiftUI
 struct SideInstallerApp: App {
     // The one engine, handed to every screen through the environment.
     @State private var engine = Engine.shared
-    // Checks GitHub for a newer release and drives the update banner.
-    @StateObject private var updateChecker = UpdateChecker()
     // Held here so every screen redraws when the language setting changes.
     @StateObject private var localizer = Localizer.shared
     // The saved Apple IDs, shared by every screen that signs in.
     @StateObject private var accounts = AccountStore.shared
-    /// False until the TOS is accepted on the first setup page.
-    @AppStorage(SetupView.acceptedTermsKey) private var hasAcceptedTOS = false
-    /// False until account setup is completed or skipped. Never reset, even if
-    /// all accounts are removed later.
-    @AppStorage("hasCompletedAccountSetup") private var hasCompletedAccountSetup = false
 
     init() {
         // A pairing code still up from a run that was killed means nothing now.
@@ -30,57 +23,11 @@ struct SideInstallerApp: App {
 
     var body: some Scene {
         WindowGroup {
-            ZStack {
-                if hasAcceptedTOS && hasCompletedAccountSetup {
-                    RootView()
-                        .environment(engine)
-                        .environmentObject(updateChecker)
-                        .environmentObject(localizer)
-                        .environmentObject(accounts)
-                        .task { await updateChecker.check() }
-                        .transition(.opacity)
-                } else {
-                    // The terms, the iamgasgass.github.io/iLoaderX question and the Apple
-                    // ID, a page each; the pages move among themselves.
-                    SetupView()
-                        .environmentObject(localizer)
-                        .environmentObject(accounts)
-                        // Zoom past the camera while the app fades in beneath.
-                        .transition(.asymmetric(
-                            insertion: .identity,
-                            removal: .opacity.combined(with: .scale(scale: 1.06))))
-                        .zIndex(1)
-                }
-            }
-            .animation(.smooth(duration: 0.5), value: hasCompletedAccountSetup)
-            // Every switch in the app clicks on and off.
-            .toggleStyle(SoundingToggleStyle())
-            // Files opened in the app (share sheet, "Open with", other apps), as
-            // an alternative to the document picker, and `iloaderx://`
-            // links, which ask before doing anything.
-            .onOpenURL { url in
-                guard url.isFileURL else {
-                    engine.receiveLink(url)
-                    return
-                }
-                // `.p12`/`.pfx` are certificates (BariStore's export, another
-                // signing app's), `.mobiledevicepairing`/`.plist` pairing files
-                // (BariStore's BariStore-Pairing.plist among them); anything
-                // else is treated as an IPA.
-                let ext = url.pathExtension.lowercased()
-                if ["p12", "pfx"].contains(ext) {
-                    if let data = CertManager.readCertificateFile(at: url) {
-                        engine.certificateFileToImport = CertificateFile(data: data, name: url.lastPathComponent)
-                    } else {
-                        engine.log("⛔️ Couldn't read \(url.lastPathComponent).")
-                    }
-                } else if ["mobiledevicepairing", "plist"].contains(ext) {
-                    Task { await engine.importPairingFile(from: url) }
-                } else {
-                    engine.installSource = .custom
-                    Task { await engine.importCustomIPA(from: url) }
-                }
-            }
+            DevModeView()
+                .environment(engine)
+                .environmentObject(localizer)
+                .environmentObject(accounts)
+                .toggleStyle(SoundingToggleStyle())
         }
     }
 }
