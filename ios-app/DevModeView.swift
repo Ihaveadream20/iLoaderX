@@ -125,7 +125,7 @@ struct DevModeView: View {
                 Text("Developer Mode").font(.headline).foregroundStyle(.white)
                 Spacer()
             }
-            button("Show in Settings", "eye") { run(.reveal) }
+            button("Show in Settings", "eye") { showInSettings() }
             button("Enable Developer Mode", "hammer") { confirm = true }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -157,6 +157,26 @@ struct DevModeView: View {
                 let path = try await PairingController.shared.startAndWait()
                 engine.pairingFilePath = path
                 note = "Pairing file is ready. You can now use the Developer Mode buttons."
+                noteFailed = false
+            } catch {
+                note = (error as? LocalizedError)?.errorDescription ?? String(describing: error)
+                noteFailed = true
+            }
+            busy = false
+        }
+    }
+
+    /// Starts only the local pairing host, without the tunnel call. Tests
+    /// whether Settings shows Developer Mode once the host is advertised.
+    private func showInSettings() {
+        guard !busy else { return }
+        busy = true
+        note = nil
+        Task {
+            do {
+                let path = try await PairingController.shared.startAndWait()
+                engine.pairingFilePath = path
+                note = "Pairing host ran. Check Settings › Privacy & Security for Developer Mode."
                 noteFailed = false
             } catch {
                 note = (error as? LocalizedError)?.errorDescription ?? String(describing: error)
