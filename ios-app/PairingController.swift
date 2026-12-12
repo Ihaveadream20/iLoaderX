@@ -24,7 +24,7 @@ final class PairingController {
 
     static let shared = PairingController()
 
-    private let hostName = "iLoader X"
+    private let hostName = "Xalo"
     private let hostModel = "Mac17,7"   // device sees a Mac-like pairing host
     private let bindAddress = "0.0.0.0"
 
@@ -104,7 +104,7 @@ final class PairingController {
             case .busy:
                 return L("Pairing is already in progress.")
             case .localNetworkDenied:
-                return L("Local Network permission is off. Enable it in Settings › iLoader X › Local Network, then try again.")
+                return L("Local Network permission is off. Enable it in Settings › xalo › Local Network, then try again.")
             case .zeroBytes:
                 return L("Pairing produced an empty file. Make sure you approved the pairing request, then try again.")
             case let .failed(message):
