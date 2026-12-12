@@ -7,7 +7,7 @@
 **Install SideStore and LiveContainer directly on your iPhone. No PC required.**
 
 <!-- release:line:start -->
-**Version 1.7.0** (2026-12-10) · Bundle ID `com.iamgasgass.iloaderx` · iOS 17.4+ (iOS 27 pairs with itself) · built with Xcode 27.2 / iOS 27.2 SDK
+**Version 1.0.0** (2026-12-12) · Bundle ID `com.iamgasgass.iloaderx` · iOS 17.4+ (iOS 27 pairs with itself) · built with Xcode 27.2 / iOS 27.2 SDK
 <!-- release:line:end -->
 
 [![Install](https://img.shields.io/badge/Install-iLoader%20X-AC1A32?style=for-the-badge)](https://iamgasgass.github.io/iLoaderX/)
@@ -430,23 +430,16 @@ Compared with SideInstaller 2.5.0 (`e68ed76`), as its licence asks:
 ## Releases
 
 <!-- release:latest:start -->
-### Latest: iLoader X 1.7.0 (2026-12-10)
+### Latest: iLoader X 1.0.0 (2026-12-12)
 
-**Loopback in WireGuard, now that LocalDevVPN is gone** (SideInstaller 2.5.0)
-
-- LocalDevVPN was taken down from the App Store. iLoader X now works through [WireGuard](https://apps.apple.com/app/id1441195209) with Loopback.conf: iLoader X answers WireGuard itself, as its server at 127.0.0.1:51820, and hands every packet for 10.7.0.1 back to the iPhone, as SideStore's em_proxy does.
-- **Turn on Loopback** shows how wherever it's off: get WireGuard, share Loopback.conf to it, then turn Loopback on. Settings › Loopback has the same steps, shows which app carries it, and keeps LocalDevVPN's controls while it's installed. The file is also on [iamgasgass.github.io/iLoaderX/loopback.html](https://iamgasgass.github.io/iLoaderX/loopback.html).
-- Loopback.conf is SideStore.conf's tunnel, so SideStore's **EMProxy (WireGuard) Server** answers it too, and so does siboot X (2.8.0 in a-Shell and Node.js Lab, 1.6.0 in iSH).
-- WireGuard works only while iLoader X is open and stops in Airplane Mode, so **Mobile Data Mode** isn't offered through it; LocalDevVPN, where it's still installed, keeps working, Mobile Data Mode included.
-- When another app answers WireGuard (SideStore or siboot X, left open), iLoader X says to close it, and lets the port go itself when it's in the background with nothing to do.
-- Shortcuts, the problem report and every message that named LocalDevVPN now say Loopback; Is LocalDevVPN Connected is now **Is Loopback On**. Every new string translated in all nine languages.
+Tr
 
 | File | |
 |---|---|
-| [`iLoaderX.ipa`](https://github.com/iamgasgass/iLoaderX/releases/download/v1.7.0/iLoaderX.ipa) | SideStore, AltStore, LiveContainer, Sideloadly · 18.6 MB · SHA-256 `07675004c46a12789f31573f145c229d33b9b4b984fc440e2cb16c52704d03e3` |
-| [`iLoaderX.tipa`](https://github.com/iamgasgass/iLoaderX/releases/download/v1.7.0/iLoaderX.tipa) | TrollStore |
+| [`iLoaderX.ipa`](https://github.com/iamgasgass/iLoaderX/releases/download/v1.0.0/iLoaderX.ipa) | SideStore, AltStore, LiveContainer, Sideloadly · 13.7 MB · SHA-256 `16433db9ed11c113afa879f16cb381a0270b5aa9fbab57668f3ad8e48bfd3a9c` |
+| [`iLoaderX.tipa`](https://github.com/iamgasgass/iLoaderX/releases/download/v1.0.0/iLoaderX.tipa) | TrollStore |
 
-Release page: <https://github.com/iamgasgass/iLoaderX/releases/tag/v1.7.0>
+Release page: <https://github.com/iamgasgass/iLoaderX/releases/tag/v1.0.0>
 <!-- release:latest:end -->
 
 Each release has `iLoaderX.ipa` and `iLoaderX.tipa`:
