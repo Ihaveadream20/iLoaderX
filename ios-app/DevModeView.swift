@@ -7,6 +7,7 @@ struct DevModeView: View {
     @State private var note: String?
     @State private var noteFailed = false
     @State private var confirm = false
+    @State private var askedNetwork = false
 
     private let background = Color(red: 0.11, green: 0.11, blue: 0.12)
     private let card = Color(red: 0.17, green: 0.17, blue: 0.18)
@@ -42,6 +43,13 @@ struct DevModeView: View {
             }
         }
         .preferredColorScheme(.dark)
+        .task {
+            // Asks for Local Network access as soon as the screen appears, so
+            // the app is listed under Privacy & Security and Developer Mode can show.
+            guard !askedNetwork else { return }
+            askedNetwork = true
+            _ = await LocalNetworkAuthorization().request()
+        }
         .alert("Enable Developer Mode?", isPresented: $confirm) {
             Button("Enable and Restart", role: .destructive) { run(.enable) }
             Button("Cancel", role: .cancel) {}
