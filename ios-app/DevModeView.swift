@@ -18,6 +18,9 @@ struct DevModeView: View {
             ScrollView {
                 VStack(spacing: 16) {
                     header
+                    if let pin = engine.pairingPIN {
+                        pinCard(pin)
+                    }
                     infoCard
                     pairingCard
                     developerCard
@@ -58,6 +61,25 @@ struct DevModeView: View {
         .padding(.top, 8)
     }
 
+    /// The code Settings asks for while the iPhone pairs with the app.
+    private func pinCard(_ pin: String) -> some View {
+        VStack(spacing: 10) {
+            Text("Pairing code")
+                .font(.headline)
+                .foregroundStyle(.white)
+            Text(pin)
+                .font(.system(size: 44, weight: .bold, design: .monospaced))
+                .foregroundStyle(.white)
+                .textSelection(.enabled)
+            Text("Enter this code in Settings.")
+                .font(.footnote)
+                .foregroundStyle(muted)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(16)
+        .background(card, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+    }
+
     private var infoCard: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text("Before you start")
@@ -83,7 +105,7 @@ struct DevModeView: View {
             }
             if Engine.deviceCanSelfPair {
                 button("Generate Pairing File", "key") { generatePairing() }
-                Text("Settings › Privacy & Security › Developer Mode will open. Tap \"Pair with iLoader X\" there and enter the code shown.")
+                Text("Settings › Privacy & Security › Developer Mode will open. Tap \"Pair with Xalo\" there and enter the code shown above.")
                     .font(.footnote)
                     .foregroundStyle(muted)
             } else {
