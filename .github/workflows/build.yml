@@ -167,6 +167,12 @@ jobs:
           key: iloaderx-cargo-${{ hashFiles('rust-core/Cargo.lock') }}
           restore-keys: iloaderx-cargo-
 
+      - name: Xalo-Icon erzeugen
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet pillow
+          python3 scripts/make-xalo-icon.py
+
       - name: Build iLoaderX.ipa
         env:
           VERSION: ${{ steps.version.outputs.version }}
